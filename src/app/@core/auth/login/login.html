@@ -1,0 +1,70 @@
+<section class="login-page">
+  <div class="login-card">
+    <header class="login-header">
+      <p class="eyebrow">Bienvenido de vuelta</p>
+      <h1>Inicia sesión en AutoPrime</h1>
+      <p class="subtitle">Accede para cotizar, guardar favoritos y continuar tus trámites.</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="login-form">
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="correo@ejemplo.com"
+          autocomplete="email"
+          [attr.aria-invalid]="emailCtrl.invalid && emailCtrl.touched"
+        />
+        <small class="error" *ngIf="emailCtrl.touched && emailCtrl.hasError('required')">
+          El correo es obligatorio.
+        </small>
+        <small class="error" *ngIf="emailCtrl.touched && emailCtrl.hasError('email')">
+          Ingresa un correo válido.
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <div class="password-wrap">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Mínimo 8 caracteres"
+            autocomplete="current-password"
+            [attr.aria-invalid]="passwordCtrl.invalid && passwordCtrl.touched"
+          />
+          <button type="button" class="ghost-btn" (click)="togglePasswordVisibility()">
+            {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+
+        <small class="error" *ngIf="passwordCtrl.touched && passwordCtrl.hasError('required')">
+          La contraseña es obligatoria.
+        </small>
+        <small class="error" *ngIf="passwordCtrl.touched && passwordCtrl.hasError('minlength')">
+          Debe tener al menos 8 caracteres.
+        </small>
+        <small class="error" *ngIf="passwordCtrl.touched && passwordCtrl.hasError('pattern')">
+          Debe incluir mayúscula, minúscula y número.
+        </small>
+      </div>
+
+      <div class="row">
+        <label class="check">
+          <input type="checkbox" formControlName="rememberMe" />
+          <span>Recordarme</span>
+        </label>
+        <a class="forgot" href="#">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <p class="server-error" *ngIf="serverError()">{{ serverError() }}</p>
+
+      <button class="submit-btn" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+    </form>
+  </div>
+</section>

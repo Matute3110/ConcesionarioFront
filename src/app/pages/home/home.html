@@ -1,0 +1,127 @@
+<div class="page-loader" [class.is-hidden]="!isPageLoading" aria-live="polite" aria-label="Cargando sitio">
+  <div class="loader-content">
+    <div class="spinner"></div>
+    <p>Cargando autos...</p>
+  </div>
+</div>
+
+<section class="section carousel-section" aria-label="Autos destacados en carrusel">
+  <div class="container">
+    <div class="carousel">
+      <button class="carousel-btn prev" type="button" aria-label="Imagen anterior" (click)="prevSlide()">‹</button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          <article class="slide" *ngFor="let slide of slides; let i = index" [class.is-active]="i === currentSlide">
+            <img [src]="slide.imageUrl" [alt]="slide.title" />
+            <div class="slide-caption">
+              <h3>{{ slide.title }}</h3>
+              <p>{{ slide.description }}</p>
+              <a class="btn btn-primary slide-cta" [routerLink]="['/autodetalles']" [queryParams]="{ id: slide.id }">
+                Ver detalles
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <button class="carousel-btn next" type="button" aria-label="Imagen siguiente" (click)="nextSlide()">›</button>
+    </div>
+
+    <div class="carousel-dots" aria-label="Indicadores del carrusel">
+      <button
+        class="carousel-dot"
+        *ngFor="let slide of slides; let i = index"
+        [class.is-active]="i === currentSlide"
+        (click)="goToSlide(i)"
+        type="button"
+        [attr.aria-label]="'Ir al slide ' + (i + 1)"
+      ></button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Concesionario de confianza</p>
+        <h1>No te conformes con una sola opción. Encuentra el auto perfecto para ti.</h1>
+        <p class="hero-text">
+          Explora autos nuevos y seminuevos con garantía, financiamiento flexible y entrega rápida.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" routerLink="/inventario">Ver autos</a>
+          <a class="btn btn-outline" routerLink="/financiamiento">Simular cuota</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Buscador rápido de autos">
+        <h2>Busca tu auto ideal</h2>
+        <p class="rango-precios">{{ rangoPrecios }}</p>
+
+        <form class="search-form" (submit)="openResults($event)">
+          <label for="marca">Marca</label>
+          <select id="marca" name="marca">
+            <option value="">Todas</option>
+            <option *ngFor="let marca of marcasDisponibles" [value]="marca">{{ marca }}</option>
+          </select>
+
+          <label for="presupuesto">Presupuesto máximo</label>
+          <input
+            id="presupuesto"
+            name="presupuesto"
+            type="number"
+            min="0"
+            step="500"
+            placeholder="Ej: 20000"
+          />
+
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo">
+            <option value="">Todos</option>
+            <option value="deportivo">Deportivo</option>
+            <option value="suv">SUV</option>
+            <option value="sedan">Sedán</option>
+            <option value="pickup">Pickup</option>
+          </select>
+
+          <button class="btn btn-primary" type="submit">Buscar</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" [class.is-open]="isModalOpen" [attr.aria-hidden]="!isModalOpen">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title">Autos disponibles</h2>
+      <button type="button" class="modal-close" aria-label="Cerrar" (click)="closeModal()">X</button>
+    </div>
+
+    <p class="modal-subtitle">{{ resumenFiltro }}</p>
+
+    <div class="modal-loading" [hidden]="!isModalLoading">
+      <div class="spinner spinner-sm"></div>
+      <p>Buscando autos ideales...</p>
+    </div>
+
+    <div class="modal-results cards" *ngIf="!isModalLoading && filteredCars.length > 0">
+      <article class="car-card" *ngFor="let car of filteredCars">
+        <img [src]="car.imagenUrl" [alt]="car.marca + ' ' + car.modelo" />
+        <div class="car-info">
+          <h3>{{ car.marca }} {{ car.modelo }}</h3>
+          <p class="meta">Año {{ car.anio }}</p>
+          <p class="price">${{ car.precio.toLocaleString("es-VE") }}</p>
+          <a class="btn btn-outline" [routerLink]="['/cotizacion']" [queryParams]="{ id: car.id }">Cotizar</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="modal-empty" *ngIf="!isModalLoading && filteredCars.length === 0">
+      No encontramos autos con esos criterios.
+    </div>
+  </div>
+</div>

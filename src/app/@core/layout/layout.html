@@ -1,0 +1,94 @@
+<header class="topbar">
+  <div class="container nav">
+    <a routerLink="/" class="logo" aria-label="Ir al inicio" (click)="closeMenu()">AutoPrime</a>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="nav-drawer"
+      (click)="toggleMenu()"
+    >
+      <span class="nav-toggle-icon" aria-hidden="true">☰</span>
+    </button>
+
+    <nav
+      class="nav-drawer"
+      id="nav-drawer"
+      aria-label="Navegación principal"
+      [class.open]="isMenuOpen"
+    >
+      <ul class="menu" id="main-menu">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a></li>
+        <li><a routerLink="/inventario" routerLinkActive="active" (click)="closeMenu()">Inventario</a></li>
+        <li><a routerLink="/destacados" routerLinkActive="active" (click)="closeMenu()">Destacados</a></li>
+        <li><a routerLink="/financiamiento" routerLinkActive="active" (click)="closeMenu()">Financiamiento</a></li>
+        <li><a routerLink="/testimonio" routerLinkActive="active" (click)="closeMenu()">Testimonios</a></li>
+        <li><a routerLink="/contacto" routerLinkActive="active" (click)="closeMenu()">Contacto</a></li>
+        <li class="mobile-only">
+          <a class="btn btn-primary nav-cta" routerLink="/cotizacion" routerLinkActive="active" (click)="closeMenu()">Cotizar</a>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-primary nav-cta desktop-only" routerLink="/cotizacion" routerLinkActive="active">Cotizar</a>
+  </div>
+</header>
+
+<main class="page-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer id="footer-global" class="footer">
+  <div class="container footer-grid footer-grid-extended">
+    <section class="footer-brand">
+      <h3>AutoPrime</h3>
+      <p>Compra, vende y financia tu auto con respaldo.</p>
+      <p class="footer-slogan">Tu próximo auto, más cerca de lo que imaginas.</p>
+    </section>
+
+    <section class="footer-contacto" aria-label="Información de contacto">
+      <h4>Contacto</h4>
+      <address>
+        <p>Dirección: Av. 72 con 8, Santa Rita</p>
+        <p>Teléfono: +58 424-630-2160</p>
+        <p>Correo: contacto@autoprime.com</p>
+        <p>Horario: Lun-Sáb 9:00 a 18:00</p>
+      </address>
+    </section>
+
+    <nav class="footer-nav" aria-label="Enlaces rápidos">
+      <h4>Enlaces rápidos</h4>
+      <ul>
+        <li><a routerLink="/" (click)="closeMenu()">Inicio</a></li>
+        <li><a routerLink="/inventario" (click)="closeMenu()">Inventario</a></li>
+        <li><a routerLink="/destacados" (click)="closeMenu()">Destacados</a></li>
+        <li><a routerLink="/financiamiento" (click)="closeMenu()">Financiamiento</a></li>
+        <li><a routerLink="/cotizacion" (click)="closeMenu()">Cotizar</a></li>
+        <li><a routerLink="/contacto" (click)="closeMenu()">Contacto</a></li>
+        <li><a routerLink="/src/app/@core/auth/login/login.html" (click)="closeMenu()">Iniciar sesión</a></li>
+      </ul>
+    </nav>
+
+    <section class="footer-social" aria-label="Redes sociales">
+      <h4>Síguenos</h4>
+      <div class="social-links">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/584246302160" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+      <a class="btn btn-primary footer-cta" routerLink="/cotizacion">Solicitar cotización</a>
+    </section>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="copy">© 2026 AutoPrime. Todos los derechos reservados.</p>
+    <div class="footer-legal">
+      <a href="#">Política de privacidad</a>
+      <a href="#">Términos y condiciones</a>
+    </div>
+  </div>
+</footer>
